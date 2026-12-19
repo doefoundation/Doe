@@ -21,8 +21,8 @@ export function LatestNews({ posts }: { posts: NewsPost[] }) {
           </Link>
         </div>
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
-            <li key={post.id} className="relative">
+          {posts.map((post, index) => (
+            <li key={post.id} className={`relative ${index > 0 ? 'hidden lg:block' : ''}`}>
               <NewsCard post={post} />
             </li>
           ))}
