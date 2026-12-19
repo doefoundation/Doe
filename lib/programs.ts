@@ -14,8 +14,8 @@ export const programs = [
     shortDescription: 'Debate training, tournaments and literary development for students, especially in underserved schools.',
     description: 'We make argument, research, reading, and public speaking feel possible and exciting. Our structured debate training, tournaments, and literacy activities give students a safe place to think critically, ask better questions, and communicate with confidence.',
     outcomes: ['Critical thinking and research', 'Public speaking practice', 'Debate societies and tournaments'],
-    image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/program-debate-wWmXVCtjdIIy8tvu9rRk7Wgm6NFu7j.jpg',
-    alt: 'Students participating in a debate and public speaking session',
+    image: '/16.jpeg',
+    alt: 'A student speaker presenting at a debate event',
   },
   {
     number: '03',
@@ -23,8 +23,8 @@ export const programs = [
     shortDescription: 'Programs that restore learning environments and bring resources to vulnerable communities.',
     description: 'Learning is shaped by the spaces and support surrounding a child. We work with communities to restore learning environments, provide practical resources, and create partnerships that respond to local needs with dignity and care.',
     outcomes: ['Improved learning environments', 'Resources for vulnerable communities', 'Community-led partnerships'],
-    image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/program-outreach-m1Y76JxjFp8kjUhritULoXlusGaaQS.jpg',
-    alt: 'A community discussion with education and outreach partners',
+    image: '/13.jpeg',
+    alt: 'Students and educators gathered outside a school during a community outreach visit',
   },
   {
     number: '04',
@@ -32,7 +32,7 @@ export const programs = [
     shortDescription: 'Targeted scholarship opportunities for students with potential and leadership promise.',
     description: 'Our scholarship support helps promising students stay focused on their education and continue developing their potential. We pair financial assistance with encouragement and a wider community that believes in what each learner can become.',
     outcomes: ['Reduced barriers to education', 'Support for high-potential students', 'A pathway to continued leadership'],
-    image: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/program-scholarship-KjvWQl4kvwdRCSeBFv8hQmW9infolq.jpg',
-    alt: 'A smiling student studying with a laptop and notebook',
+    image: '/9.jpeg',
+    alt: 'Smiling students at a DOE Foundation education event',
   },
 ] as const
