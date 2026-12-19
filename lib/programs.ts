@@ -14,7 +14,7 @@ export const programs = [
     shortDescription: 'Debate training, tournaments and literary development for students, especially in underserved schools.',
     description: 'We make argument, research, reading, and public speaking feel possible and exciting. Our structured debate training, tournaments, and literacy activities give students a safe place to think critically, ask better questions, and communicate with confidence.',
     outcomes: ['Critical thinking and research', 'Public speaking practice', 'Debate societies and tournaments'],
-    image: '/16.jpeg',
+    image: '/debate.jpg',
     alt: 'A student speaker presenting at a debate event',
   },
   {
@@ -23,8 +23,8 @@ export const programs = [
     shortDescription: 'Programs that restore learning environments and bring resources to vulnerable communities.',
     description: 'Learning is shaped by the spaces and support surrounding a child. We work with communities to restore learning environments, provide practical resources, and create partnerships that respond to local needs with dignity and care.',
     outcomes: ['Improved learning environments', 'Resources for vulnerable communities', 'Community-led partnerships'],
-    image: '/13.jpeg',
-    alt: 'Students and educators gathered outside a school during a community outreach visit',
+    image: '/community_outreach.jpeg',
+    alt: 'Students and educators with their certificates',
   },
   {
     number: '04',
@@ -32,7 +32,7 @@ export const programs = [
     shortDescription: 'Targeted scholarship opportunities for students with potential and leadership promise.',
     description: 'Our scholarship support helps promising students stay focused on their education and continue developing their potential. We pair financial assistance with encouragement and a wider community that believes in what each learner can become.',
     outcomes: ['Reduced barriers to education', 'Support for high-potential students', 'A pathway to continued leadership'],
-    image: '/9.jpeg',
+    image: '/scholarship.jpeg',
     alt: 'Smiling students at a DOE Foundation education event',
   },
 ] as const
