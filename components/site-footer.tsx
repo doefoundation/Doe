@@ -88,7 +88,7 @@ export function SiteFooter() {
       <div className="bg-[#f8f5ef] px-5 py-6 text-center text-[#1a243b] sm:px-8">
         <div className="mx-auto grid max-w-[1200px] gap-2 font-serif text-[13px] font-medium leading-relaxed sm:grid-cols-3 sm:items-center sm:text-[15px]">
           <p>© 2026 The Davida Omosomi Empowerment Foundation</p>
-          <p>Registered as an Incorporated Trustee in Nigeria</p>
+          <p>Registered as an Incorporated Trustee in Nigeria<br />RC: 9178117</p>
           <p>Made with ❤️ by CJ</p>
         </div>
       </div>
