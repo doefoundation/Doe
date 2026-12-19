@@ -23,7 +23,7 @@ export const programs = [
     shortDescription: 'Programs that restore learning environments and bring resources to vulnerable communities.',
     description: 'Learning is shaped by the spaces and support surrounding a child. We work with communities to restore learning environments, provide practical resources, and create partnerships that respond to local needs with dignity and care.',
     outcomes: ['Improved learning environments', 'Resources for vulnerable communities', 'Community-led partnerships'],
-    image: '/community_outreach.jpeg',
+    image: '/community_outreach.jpg',
     alt: 'Students and educators with their certificates',
   },
   {
@@ -32,7 +32,7 @@ export const programs = [
     shortDescription: 'Targeted scholarship opportunities for students with potential and leadership promise.',
     description: 'Our scholarship support helps promising students stay focused on their education and continue developing their potential. We pair financial assistance with encouragement and a wider community that believes in what each learner can become.',
     outcomes: ['Reduced barriers to education', 'Support for high-potential students', 'A pathway to continued leadership'],
-    image: '/scholarship.jpeg',
+    image: '/scholarship.jpg',
     alt: 'Smiling students at a DOE Foundation education event',
   },
 ] as const
