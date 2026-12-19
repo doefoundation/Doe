@@ -33,14 +33,14 @@ export function DonatePage() {
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-[#1a1917]/75">Across Nigeria, primary and secondary school students are taught through a rigid curriculum that rewards cramming over thinking. In a world that demands creativity, problem-solving and independent judgment, this holds our children back. They deserve to be raised to question the norm, speak with confidence and think for themselves.</p>
           <Link href="#sponsorships" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#d70063] px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d70063]">Explore sponsorships <ArrowDown size={17} aria-hidden="true" /></Link>
         </div>
-        <div className="grid grid-cols-2 gap-4 sm:gap-5">
-          <div className="relative aspect-[3/4] overflow-hidden rounded-[70px_16px_16px_16px] bg-[#e9e3d9]">
-            <Image src="/16.jpeg" alt="Students building confidence through debate and literacy" fill priority sizes="(max-width: 1023px) 50vw, 22vw" quality={80} className="object-cover" />
+        <div className="grid gap-5">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[90px_18px_18px_18px] bg-[#e9e3d9]">
+            <Image src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/program-debate-wWmXVCtjdIIy8tvu9rRk7Wgm6NFu7j.jpg" alt="Students building confidence through debate and literacy" fill priority sizes="(max-width: 1023px) 100vw, 45vw" quality={80} className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1a1917]/75 via-transparent to-transparent" />
-            <p className="absolute bottom-5 left-5 right-5 font-serif text-xl leading-tight text-white sm:bottom-7 sm:left-7 sm:right-7 sm:text-2xl">Critical thinking belongs in every classroom.</p>
+            <p className="absolute bottom-6 left-6 right-6 font-serif text-2xl leading-tight text-white sm:bottom-8 sm:left-8 sm:right-8 sm:text-3xl">Critical thinking belongs in every classroom.</p>
           </div>
-          <div className="relative mt-10 aspect-[3/4] overflow-hidden rounded-[16px_16px_70px_16px] bg-[#e9e3d9] sm:mt-14">
-            <Image src="/15.jpeg" alt="Students participating in an educational debate event" fill priority sizes="(max-width: 1023px) 50vw, 22vw" quality={80} className="object-cover" />
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[18px_18px_18px_90px] bg-[#e9e3d9]">
+            <Image src="/15.jpeg" alt="Students participating in an educational debate event" fill sizes="(max-width: 1023px) 100vw, 45vw" quality={80} className="object-cover" />
           </div>
         </div>
       </section>
@@ -118,3 +118,4 @@ export function DonatePage() {
     </main>
   )
 }
+
