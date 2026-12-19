@@ -73,18 +73,18 @@ export function HomePage({ impactStats, latestNews }: { impactStats: ImpactStat[
     <main className="min-h-screen overflow-hidden bg-[#f8f5ef] text-[#1a1917]">
       <SiteHeader />
 
-      <section id="top" className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 lg:py-24">
+      <section id="top" className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 md:grid md:grid-cols-[1.05fr_.95fr] md:items-center md:gap-10 lg:gap-16 lg:py-24">
         <div className="max-w-[680px]">
           <p className="mb-7 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#d70063]"><span className="h-px w-8 bg-[#d70063]" />Education changes everything</p>
-          <h1 className="max-w-[680px] font-serif text-[clamp(3.8rem,8vw,7.5rem)] leading-[.98] tracking-[-0.075em]">Every child deserves a<br /><em className="mt-2 block font-normal text-[#d70063]">good Education.</em></h1>
+          <h1 className="max-w-[680px] text-balance font-serif text-[clamp(3.8rem,8vw,7.5rem)] leading-[.98] tracking-[-0.075em] md:text-[clamp(2.5rem,4.6vw,5.5rem)]">Every child deserves a<br /><em className="mt-2 block font-normal text-[#d70063]">good Education.</em></h1>
           <p className="mt-9 max-w-[470px] text-lg leading-relaxed text-[#1a1917]/70 sm:text-xl">We open doors to quality education, mentorship, and opportunity for young people building a brighter future.</p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link href="/donate" className="inline-flex items-center gap-4 rounded-full bg-[#d70063] px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d70063]">Support our work <ArrowUpRight size={18} /></Link>
             <a href="#our-work" className="group inline-flex items-center gap-2 px-2 py-3.5 text-sm font-semibold">Explore our work <ChevronRight size={17} className="transition-transform group-hover:translate-x-1" /></a>
           </div>
         </div>
- <div className="relative mt-14 -mx-5 w-[calc(100%+2.5rem)] sm:-mx-8 sm:w-[calc(100%+4rem)]">
-          <div className="relative min-h-[260px] aspect-[4/3] overflow-hidden border border-[#1a1917]/15 bg-[#f8f5ef] sm:min-h-[520px] sm:aspect-[16/9]">
+ <div className="relative mt-14 -mx-5 w-[calc(100%+2.5rem)] sm:-mx-8 sm:w-[calc(100%+4rem)] md:mx-0 md:mt-0 md:w-full">
+          <div className="relative min-h-[260px] aspect-[4/3] overflow-hidden border border-[#1a1917]/15 bg-[#f8f5ef] sm:min-h-[520px] sm:aspect-[16/9] md:min-h-0 md:aspect-[4/5] md:rounded-[90px_18px_18px_18px]">
             {heroImages.map((image, index) => (
   <Image
     key={image.src}
@@ -93,7 +93,7 @@ export function HomePage({ impactStats, latestNews }: { impactStats: ImpactStat[
     aria-hidden={index !== heroImageIndex}
     fill
     priority={index === 0}
-    sizes="100vw"
+    sizes="(min-width: 768px) 50vw, 100vw"
     quality={70}
     className={`object-cover transition-opacity duration-1000 motion-reduce:transition-none ${
       index === heroImageIndex ? 'opacity-100' : 'opacity-0'
@@ -101,8 +101,8 @@ export function HomePage({ impactStats, latestNews }: { impactStats: ImpactStat[
   />
 ))}
             <div className="absolute inset-0 bg-gradient-to-t from-[#1a1917]/65 via-transparent to-transparent" />
-            <div className="absolute bottom-8 left-6 right-6 text-white sm:bottom-12 sm:left-12 sm:right-12"><p className="font-serif text-3xl leading-tight sm:text-4xl">A better future starts with a chance.</p><p className="mt-4 text-xs uppercase tracking-[0.18em] text-white/80">DOE Foundation · Since 2025</p></div>
-            <div className="absolute bottom-5 right-6 flex gap-1.5 sm:bottom-8 sm:right-10" aria-label="Hero image slides">
+            <div className="absolute bottom-8 left-6 right-6 text-white sm:bottom-12 sm:left-12 sm:right-12 md:bottom-14 md:left-8 md:right-8"><p className="font-serif text-3xl leading-tight sm:text-4xl md:text-3xl lg:text-4xl">A better future starts with a chance.</p><p className="mt-4 text-xs uppercase tracking-[0.18em] text-white/80">DOE Foundation · Since 2025</p></div>
+            <div className="absolute bottom-5 right-6 flex gap-1.5 sm:bottom-8 sm:right-10 md:right-8" aria-label="Hero image slides">
               {heroImages.map((image, index) => <span key={image.src} className={`h-1.5 rounded-full transition-all ${index === heroImageIndex ? 'w-7 bg-white' : 'w-1.5 bg-white/55'}`} aria-hidden="true" />)}
             </div>
           </div>
