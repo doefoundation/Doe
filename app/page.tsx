@@ -4,7 +4,7 @@ import { getImpactStats, getPublishedNews } from '@/lib/cms'
 import { organizationJsonLd } from '@/lib/json-ld'
 
 export default async function Page() {
-  const [impactStats, latestNews] = await Promise.all([getImpactStats(), getPublishedNews(1)])
+  const [impactStats, latestNews] = await Promise.all([getImpactStats(), getPublishedNews(3)])
   return (
     <>
       <JsonLd data={organizationJsonLd()} />
