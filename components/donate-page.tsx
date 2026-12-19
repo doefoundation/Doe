@@ -37,7 +37,7 @@ export function DonatePage() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-[90px_18px_18px_18px] bg-[#e9e3d9]">
             <Image src="/pupils_pose.jpg" alt="Students building confidence through debate and literacy" fill priority sizes="(max-width: 1023px) 100vw, 45vw" quality={80} className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1a1917]/75 via-transparent to-transparent" />
-            <p className="absolute bottom-6 left-6 right-6 font-serif text-2xl leading-tight text-white sm:bottom-8 sm:left-8 sm:right-8 sm:text-3xl">Critical thinking belongs in every classroom.</p>
+            <p className="absolute bottom-6 left-6 right-6 font-serif text-2xl leading-tight text-white sm:bottom-8 sm:left-8 sm:right-8 sm:text-3xl" />
           </div>
           <div className="relative aspect-[16/10] overflow-hidden rounded-[18px_18px_18px_90px] bg-[#e9e3d9]">
             <Image src="/prize_winners.jpg" alt="Students participating in an educational debate event" fill sizes="(max-width: 1023px) 100vw, 45vw" quality={80} className="object-cover" />
