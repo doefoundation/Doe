@@ -28,7 +28,7 @@ export function DonatePage() {
       <section className="mx-auto grid max-w-[1360px] gap-10 px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-20 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-16">
         <div>
           <p className="mb-5 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#d70063]"><span className="h-px w-8 bg-[#d70063]" />Give a young person a voice</p>
-          <h1 className="max-w-3xl font-serif text-6xl leading-[.9] tracking-[-0.07em] sm:text-8xl">Sponsor a <em className="font-normal text-[#d70063]">Debate Club.</em></h1>
+          <h1 className="max-w-3xl font-serif text-6xl leading-[.9] tracking-[-0.07em] sm:text-8xl">Adopt a <em className="font-normal text-[#d70063]">Debate Club.</em></h1>
           <p className="mt-7 max-w-2xl font-serif text-2xl leading-snug sm:text-3xl">What if the next generation of Nigerian leaders learned to question instead of just memorize?</p>
           <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-[#1a1917]/75">Across Nigeria, primary and secondary school students are taught through a rigid curriculum that rewards cramming over thinking. In a world that demands creativity, problem-solving and independent judgment, this holds our children back. They deserve to be raised to question the norm, speak with confidence and think for themselves.</p>
           <Link href="#sponsorships" className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#d70063] px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d70063]">Explore sponsorships <ArrowDown size={17} aria-hidden="true" /></Link>
