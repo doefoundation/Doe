@@ -45,10 +45,10 @@ export function SiteFooter() {
           <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
           <nav aria-label="Quick links" className="lg:text-center">
             <h2 className="mb-5 text-[22px] font-semibold tracking-[-0.02em] text-[#1a243b] sm:text-2xl">Quick Links</h2>
-            <ul className="grid gap-1 lg:justify-items-center">
+            <ul className="grid gap-1 lg:mx-auto lg:w-fit">
               {quickLinks.map((link) => (
                 <li key={link.label} className={link.desktop ? undefined : 'lg:hidden'}>
-                  <Link href={link.href} scroll className="group flex min-h-10 lg:justify-center items-center gap-3 py-2 font-serif text-[15px] text-[#1a1917] transition-colors hover:text-[#137d48] focus-visible:outline-2 focus-visible:outline-[#137d48]">
+                  <Link href={link.href} scroll className="group flex min-h-10 items-center gap-3 py-2 font-serif text-[15px] text-[#1a1917] transition-colors hover:text-[#137d48] focus-visible:outline-2 focus-visible:outline-[#137d48]">
                     <ArrowRight size={19} strokeWidth={1.8} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5" />
                     {link.label}
                   </Link>
@@ -59,7 +59,7 @@ export function SiteFooter() {
 
           <section aria-labelledby="footer-contact-heading" className="lg:text-center">
             <h2 id="footer-contact-heading" className="mb-5 text-[22px] font-semibold tracking-[-0.02em] text-[#1a243b] sm:text-2xl">Contact Us</h2>
-            <div className="grid gap-4 lg:gap-1 lg:justify-items-center">
+            <div className="grid gap-4 lg:mx-auto lg:w-fit lg:gap-1">
               <a href="tel:+2349066555162" className="flex items-center gap-4 lg:min-h-10 lg:gap-3 font-serif text-[15px] leading-relaxed text-[#1a243b] transition-colors hover:text-[#137d48]">
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm lg:size-9"><Phone size={21} strokeWidth={1.8} aria-hidden="true" /></span>
                 +234 906 655 5162
@@ -72,13 +72,13 @@ export function SiteFooter() {
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm lg:size-9"><MapPin size={21} strokeWidth={1.8} aria-hidden="true" /></span>
                 Abuja, Nigeria
               </a>
-            </div>
-            <div className="mt-7 flex flex-wrap gap-3 lg:justify-center" aria-label="DOE Foundation social media">
+              <div className="mt-3 flex flex-wrap gap-3 lg:mt-0 lg:min-h-10 lg:items-center" aria-label="DOE Foundation social media">
               {socialLinks.map((social) => (
-                <a key={social.name} href={social.href} target="_blank" rel="noreferrer" aria-label={`DOE Foundation on ${social.name}`} title={social.name} className="flex size-11 items-center justify-center rounded-full bg-white text-[#67707a] shadow-sm transition-colors hover:text-[#137d48] focus-visible:outline-2 focus-visible:outline-[#137d48]">
+                <a key={social.name} href={social.href} target="_blank" rel="noreferrer" aria-label={`DOE Foundation on ${social.name}`} title={social.name} className="flex size-11 items-center justify-center rounded-full bg-white text-[#67707a] lg:size-9 shadow-sm transition-colors hover:text-[#137d48] focus-visible:outline-2 focus-visible:outline-[#137d48]">
                   <svg viewBox="0 0 24 24" className="size-[19px]" fill="currentColor" aria-hidden="true"><path d={social.path} /></svg>
                 </a>
               ))}
+              </div>
             </div>
           </section>
           </div>
