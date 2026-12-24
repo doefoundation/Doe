@@ -24,6 +24,8 @@ export function HomePage({ impactStats, latestNews }: { impactStats: ImpactStat[
   const [heroImageIndex, setHeroImageIndex] = useState(0)
   const [impactValues, setImpactValues] = useState(impactTargets)
   const impactRef = useRef<HTMLElement>(null)
+  const partnersRef = useRef<HTMLDivElement>(null)
+  const [partnersIn, setPartnersIn] = useState(false)
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -31,6 +33,19 @@ export function HomePage({ impactStats, latestNews }: { impactStats: ImpactStat[
     }, 5000)
 
     return () => window.clearInterval(interval)
+  }, [])
+
+  useEffect(() => {
+    const el = partnersRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setPartnersIn(true)
+        observer.disconnect()
+      }
+    }, { threshold: 0.2 })
+    observer.observe(el)
+    return () => observer.disconnect()
   }, [])
 
   useEffect(() => {
@@ -73,18 +88,18 @@ export function HomePage({ impactStats, latestNews }: { impactStats: ImpactStat[
     <main className="min-h-screen overflow-hidden bg-[#f8f5ef] text-[#1a1917]">
       <SiteHeader />
 
-      <section id="top" className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 md:grid md:grid-cols-[1.05fr_.95fr] md:items-center md:gap-10 lg:gap-16 lg:py-24">
-        <div className="max-w-[680px]">
-          <p className="mb-7 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#d70063]"><span className="h-px w-8 bg-[#d70063]" />Education changes everything</p>
-          <h1 className="max-w-[680px] text-balance font-serif text-[clamp(3.8rem,8vw,7.5rem)] leading-[.98] tracking-[-0.075em] md:text-[clamp(2.5rem,4.6vw,5.5rem)]">Every child deserves a<br /><em className="mt-2 block font-normal text-[#d70063]">good Education.</em></h1>
-          <p className="mt-9 max-w-[470px] text-lg leading-relaxed text-[#1a1917]/70 sm:text-xl">We open doors to quality education, mentorship, and opportunity for young people building a brighter future.</p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link href="/donate" className="inline-flex items-center gap-4 rounded-full bg-[#d70063] px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d70063]">Support our work <ArrowUpRight size={18} /></Link>
-            <a href="#our-work" className="group inline-flex items-center gap-2 px-2 py-3.5 text-sm font-semibold">Explore our work <ChevronRight size={17} className="transition-transform group-hover:translate-x-1" /></a>
+      <section id="top" className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 md:grid md:grid-cols-[1.05fr_.95fr] md:items-center md:gap-10 lg:flex lg:flex-col lg:items-center lg:gap-0 lg:py-24 lg:text-center">
+        <div className="max-w-[680px] lg:contents">
+          <p className="mb-7 flex items-center gap-3 lg:order-1 lg:justify-center text-[11px] font-semibold uppercase tracking-[0.24em] text-[#d70063]"><span className="h-px w-8 bg-[#d70063]" />Education changes everything</p>
+          <h1 className="max-w-[680px] text-balance font-serif text-[clamp(3.8rem,8vw,7.5rem)] leading-[.98] tracking-[-0.075em] md:text-[clamp(2.5rem,4.6vw,5.5rem)] lg:order-2 lg:max-w-[1200px] lg:text-[clamp(4.5rem,7.4vw,9rem)]">Every child deserves a<br /><em className="mt-2 block font-normal text-[#d70063]">good Education.</em></h1>
+          <p className="mt-9 max-w-[470px] text-lg leading-relaxed text-[#1a1917]/70 sm:text-xl lg:order-4 lg:mt-14 lg:max-w-[820px] lg:text-3xl lg:leading-snug lg:text-[#1a1917]/80">We open doors to quality education, mentorship, and opportunity for young people building a brighter future.</p>
+          <div className="mt-10 flex flex-wrap items-center gap-4 lg:order-5 lg:mt-12 lg:justify-center lg:gap-6">
+            <Link href="/donate" className="inline-flex items-center gap-4 rounded-full bg-[#d70063] px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d70063] lg:px-12 lg:py-6 lg:text-xl">Support our work <ArrowUpRight size={18} className="lg:size-7" /></Link>
+            <a href="#our-work" className="group inline-flex items-center gap-2 px-2 py-3.5 text-sm font-semibold lg:gap-3 lg:rounded-full lg:border-2 lg:border-[#1a1917] lg:px-12 lg:py-[22px] lg:text-xl lg:transition-colors lg:hover:bg-[#1a1917] lg:hover:text-white">Explore our work <ChevronRight size={17} className="transition-transform group-hover:translate-x-1 lg:size-6" /></a>
           </div>
         </div>
- <div className="relative mt-14 -mx-5 w-[calc(100%+2.5rem)] sm:-mx-8 sm:w-[calc(100%+4rem)] md:mx-0 md:mt-0 md:w-full">
-          <div className="relative min-h-[260px] aspect-[4/3] overflow-hidden border border-[#1a1917]/15 bg-[#f8f5ef] sm:min-h-[520px] sm:aspect-[16/9] md:min-h-0 md:aspect-[4/5] md:rounded-[90px_18px_18px_18px]">
+ <div className="relative mt-14 -mx-5 w-[calc(100%+2.5rem)] sm:-mx-8 sm:w-[calc(100%+4rem)] md:mx-0 md:mt-0 md:w-full lg:order-3 lg:mt-14">
+          <div className="relative min-h-[260px] aspect-[4/3] overflow-hidden border border-[#1a1917]/15 bg-[#f8f5ef] sm:min-h-[520px] sm:aspect-[16/9] md:min-h-0 md:aspect-[4/5] md:rounded-[90px_18px_18px_18px] lg:aspect-[16/9] lg:rounded-none">
             {heroImages.map((image, index) => (
   <Image
     key={image.src}
@@ -93,7 +108,7 @@ export function HomePage({ impactStats, latestNews }: { impactStats: ImpactStat[
     aria-hidden={index !== heroImageIndex}
     fill
     priority={index === 0}
-    sizes="(min-width: 768px) 50vw, 100vw"
+    sizes="(min-width: 1024px) 1300px, (min-width: 768px) 50vw, 100vw"
     quality={70}
     className={`object-cover transition-opacity duration-1000 motion-reduce:transition-none ${
       index === heroImageIndex ? 'opacity-100' : 'opacity-0'
@@ -101,8 +116,8 @@ export function HomePage({ impactStats, latestNews }: { impactStats: ImpactStat[
   />
 ))}
             <div className="absolute inset-0 bg-gradient-to-t from-[#1a1917]/65 via-transparent to-transparent" />
-            <div className="absolute bottom-8 left-6 right-6 text-white sm:bottom-12 sm:left-12 sm:right-12 md:bottom-14 md:left-8 md:right-8"><p className="font-serif text-3xl leading-tight sm:text-4xl md:text-3xl lg:text-4xl">A better future starts with a chance.</p><p className="mt-4 text-xs uppercase tracking-[0.18em] text-white/80">DOE Foundation · Since 2025</p></div>
-            <div className="absolute bottom-5 right-6 flex gap-1.5 sm:bottom-8 sm:right-10 md:right-8" aria-label="Hero image slides">
+            <div className="absolute bottom-8 left-6 right-6 text-white sm:bottom-12 sm:left-12 sm:right-12 md:bottom-14 md:left-8 md:right-8 lg:bottom-14 lg:left-14 lg:right-14 lg:text-left"><p className="font-serif text-3xl leading-tight sm:text-4xl md:text-3xl lg:text-4xl">A better future starts with a chance.</p><p className="mt-4 text-xs uppercase tracking-[0.18em] text-white/80">DOE Foundation · Since 2025</p></div>
+            <div className="absolute bottom-5 right-6 flex gap-1.5 sm:bottom-8 sm:right-10 md:right-8 lg:bottom-10 lg:right-14" aria-label="Hero image slides">
               {heroImages.map((image, index) => <span key={image.src} className={`h-1.5 rounded-full transition-all ${index === heroImageIndex ? 'w-7 bg-white' : 'w-1.5 bg-white/55'}`} aria-hidden="true" />)}
             </div>
           </div>
@@ -153,7 +168,8 @@ export function HomePage({ impactStats, latestNews }: { impactStats: ImpactStat[
           <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#d70063]">Together, we go further</p>
           <h2 id="partners-heading" className="font-serif text-4xl tracking-[-0.05em] sm:text-5xl">Our <em className="font-normal text-[#d70063]">partners.</em></h2>
         </div>
-        <div className="partner-marquee mt-10 sm:mt-14" aria-label="DOE Foundation partners">
+        <div ref={partnersRef} className="partner-marquee mt-10 sm:mt-14" aria-label="DOE Foundation partners">
+          <div className={`partner-intro${partnersIn ? ' is-visible' : ''}`}>
           <div className="partner-track">
             {[0, 1].map((copy) => <div key={copy} className="partner-group" aria-hidden={copy === 1 ? true : undefined}>
               <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/1794360155530-removebg-preview-ZDwcV7T4fz0QTQhtqDVvLWJIIrQhXs.png" alt={copy === 0 ? 'AREAi — Aid for Rural Education Access Initiative' : ''} />
@@ -161,6 +177,7 @@ export function HomePage({ impactStats, latestNews }: { impactStats: ImpactStat[
               <img src="/debate.png" alt={copy === 0 ? 'Debate Champs' : ''} />
               <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/tkethics-logo-oRhUIyU2YpEnIG4n3Q0HRdnsFisqFu.webp" alt={copy === 0 ? 'T K E Ethics' : ''} />
             </div>)}
+          </div>
           </div>
         </div>
       </section>
