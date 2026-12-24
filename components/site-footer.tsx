@@ -5,15 +5,15 @@ import { NewsletterSignup } from '@/components/newsletter-signup'
 const logoUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/file_00000000ebbc8243b1a46e16cc7df432-Ey2WCQZAaBoXSQKqIEQgRVc2ePrSvh.png'
 
 const quickLinks = [
-  { label: 'Programs', href: '/programs' },
-  { label: 'Our Team', href: '/our-team' },
-  { label: 'Our Impact', href: '/#our-impact' },
+  { label: 'Programs', href: '/programs', desktop: true },
+  { label: 'Our Team', href: '/our-team', desktop: true },
+  { label: 'Our Impact', href: '/#our-impact', desktop: true },
   { label: 'Testimonials', href: '/#testimonials' },
   { label: 'Our Partners', href: '/#our-partners' },
   { label: 'Newsletters', href: '/#newsletter-heading' },
-  { label: 'Volunteer', href: '/volunteer' },
+  { label: 'Volunteer', href: '/volunteer', desktop: true },
   { label: 'Partner With Us', href: '/partner' },
-  { label: 'Donate', href: '/donate' },
+  { label: 'Donate', href: '/donate', desktop: true },
   { label: 'Contact Us', href: 'mailto:info@thedoefoundation.com' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
   { label: 'Cookie Policy', href: '/cookie-policy' },
@@ -42,13 +42,13 @@ export function SiteFooter() {
             <p className="w-full font-serif text-[15px] leading-relaxed text-[#1a1917]/75 sm:text-[16px]">The Davida Omosomi Empowerment Foundation is a child- and youth-focused nonprofit dedicated to raising purposeful leaders through advocacy, literacy, and community-centered initiatives.</p>
           </div>
 
-          <div className="mt-10 grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
-          <nav aria-label="Quick links">
+          <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <nav aria-label="Quick links" className="lg:text-center">
             <h2 className="mb-5 text-[22px] font-semibold tracking-[-0.02em] text-[#1a243b] sm:text-2xl">Quick Links</h2>
-            <ul className="grid gap-1">
+            <ul className="grid gap-1 lg:justify-items-center">
               {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} scroll className="group flex min-h-10 items-center gap-3 py-2 font-serif text-[15px] text-[#1a1917] transition-colors hover:text-[#137d48] focus-visible:outline-2 focus-visible:outline-[#137d48]">
+                <li key={link.label} className={link.desktop ? undefined : 'lg:hidden'}>
+                  <Link href={link.href} scroll className="group flex min-h-10 lg:justify-center items-center gap-3 py-2 font-serif text-[15px] text-[#1a1917] transition-colors hover:text-[#137d48] focus-visible:outline-2 focus-visible:outline-[#137d48]">
                     <ArrowRight size={19} strokeWidth={1.8} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5" />
                     {link.label}
                   </Link>
@@ -57,23 +57,23 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <section aria-labelledby="footer-contact-heading">
+          <section aria-labelledby="footer-contact-heading" className="lg:text-center">
             <h2 id="footer-contact-heading" className="mb-5 text-[22px] font-semibold tracking-[-0.02em] text-[#1a243b] sm:text-2xl">Contact Us</h2>
-            <div className="grid gap-4">
-              <a href="tel:+2349066555162" className="flex items-center gap-4 font-serif text-[15px] leading-relaxed text-[#1a243b] transition-colors hover:text-[#137d48]">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm"><Phone size={21} strokeWidth={1.8} aria-hidden="true" /></span>
+            <div className="grid gap-4 lg:gap-1 lg:justify-items-center">
+              <a href="tel:+2349066555162" className="flex items-center gap-4 lg:min-h-10 lg:gap-3 font-serif text-[15px] leading-relaxed text-[#1a243b] transition-colors hover:text-[#137d48]">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm lg:size-9"><Phone size={21} strokeWidth={1.8} aria-hidden="true" /></span>
                 +234 906 655 5162
               </a>
-                            <a href="mailto:info@thedoefoundation.com" className="flex items-center gap-4 break-all font-serif text-[15px] leading-relaxed text-[#1a243b] transition-colors hover:text-[#137d48]">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm"><Mail size={21} strokeWidth={1.8} aria-hidden="true" /></span>
+                            <a href="mailto:info@thedoefoundation.com" className="flex items-center gap-4 lg:min-h-10 lg:gap-3 break-all font-serif text-[15px] leading-relaxed text-[#1a243b] transition-colors hover:text-[#137d48]">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm lg:size-9"><Mail size={21} strokeWidth={1.8} aria-hidden="true" /></span>
                info@thedoefoundation.com
               </a>
-              <a href="https://maps.google.com/?q=Kuje%2C+Abuja" target="_blank" rel="noreferrer" className="flex items-start gap-4 font-serif text-[15px] leading-relaxed text-[#1a243b] transition-colors hover:text-[#137d48]">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm"><MapPin size={21} strokeWidth={1.8} aria-hidden="true" /></span>
+              <a href="https://maps.google.com/?q=Kuje%2C+Abuja" target="_blank" rel="noreferrer" className="flex items-start gap-4 lg:min-h-10 lg:items-center lg:gap-3 font-serif text-[15px] leading-relaxed text-[#1a243b] transition-colors hover:text-[#137d48]">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm lg:size-9"><MapPin size={21} strokeWidth={1.8} aria-hidden="true" /></span>
                 Abuja, Nigeria
               </a>
             </div>
-            <div className="mt-7 flex flex-wrap gap-3" aria-label="DOE Foundation social media">
+            <div className="mt-7 flex flex-wrap gap-3 lg:justify-center" aria-label="DOE Foundation social media">
               {socialLinks.map((social) => (
                 <a key={social.name} href={social.href} target="_blank" rel="noreferrer" aria-label={`DOE Foundation on ${social.name}`} title={social.name} className="flex size-11 items-center justify-center rounded-full bg-white text-[#67707a] shadow-sm transition-colors hover:text-[#137d48] focus-visible:outline-2 focus-visible:outline-[#137d48]">
                   <svg viewBox="0 0 24 24" className="size-[19px]" fill="currentColor" aria-hidden="true"><path d={social.path} /></svg>
