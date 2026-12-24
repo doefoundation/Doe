@@ -215,6 +215,21 @@
     .partner-group img { height: 9rem; max-width: 24rem; }
   }
 
+  /* Desktop: partner logos enter from the right edge, then keep scrolling right to left */
+  @media (min-width: 1024px) {
+    .partner-intro { transform: translateX(100%); }
+    .partner-intro.is-visible { animation: partner-enter 2.4s cubic-bezier(0.22, 0.8, 0.3, 1) forwards; }
+  }
+
+  @keyframes partner-enter {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .partner-intro, .partner-intro.is-visible { transform: none; animation: none; }
+  }
+
   /* Announcement banner: scrolls right to left */
   .announcement-track {
     display: inline-block;
@@ -251,3 +266,4 @@
     }
   }
   }
+  
