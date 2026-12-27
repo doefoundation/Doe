@@ -19,13 +19,25 @@ const heroImages = [
   { src: '15.jpeg', alt: 'Students participating in an educational debate event' },
 ]
 
+const headlinePhrases = ['a Quality Education.', 'a Bright Future.', 'Equal Opportunities.', 'Voice.']
+
 export function HomePage({ impactStats, latestNews }: { impactStats: ImpactStat[]; latestNews: NewsPost[] }) {
   const impactTargets = impactStats.map((stat) => stat.value)
   const [heroImageIndex, setHeroImageIndex] = useState(0)
+  const [headlineIndex, setHeadlineIndex] = useState(0)
   const [impactValues, setImpactValues] = useState(impactTargets)
   const impactRef = useRef<HTMLElement>(null)
   const partnersRef = useRef<HTMLDivElement>(null)
   const [partnersIn, setPartnersIn] = useState(false)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const interval = window.setInterval(() => {
+      setHeadlineIndex((currentIndex) => (currentIndex + 1) % headlinePhrases.length)
+    }, 2000)
+
+    return () => window.clearInterval(interval)
+  }, [])
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -91,7 +103,19 @@ export function HomePage({ impactStats, latestNews }: { impactStats: ImpactStat[
       <section id="top" className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 md:grid md:grid-cols-[1.05fr_.95fr] md:items-center md:gap-10 lg:flex lg:flex-col lg:items-center lg:gap-0 lg:py-24 lg:text-center">
         <div className="max-w-[680px] lg:contents">
           <p className="mb-7 flex items-center gap-3 lg:order-1 lg:justify-center text-[11px] font-semibold uppercase tracking-[0.24em] text-[#d70063]"><span className="h-px w-8 bg-[#d70063]" />Education changes everything</p>
-          <h1 className="max-w-[680px] text-balance font-serif text-[clamp(3.8rem,8vw,7.5rem)] leading-[.98] tracking-[-0.075em] md:text-[clamp(2.5rem,4.6vw,5.5rem)] lg:order-2 lg:max-w-[1200px] lg:text-[clamp(4.5rem,7.4vw,9rem)]">Every child deserves a<br /><em className="mt-2 block font-normal text-[#d70063]">good Education.</em></h1>
+          <h1 className="max-w-[680px] text-balance font-serif text-[clamp(3.8rem,8vw,7.5rem)] leading-[.98] tracking-[-0.075em] md:text-[clamp(2.5rem,4.6vw,5.5rem)] lg:order-2 lg:max-w-[1200px] lg:text-[clamp(4.5rem,7.4vw,9rem)]">Every child deserves<br /><em className="mt-2 grid font-normal text-[#d70063]">{headlinePhrases.map((phrase, index) => {
+            const isActive = index === headlineIndex
+            const isPrevious = index === (headlineIndex - 1 + headlinePhrases.length) % headlinePhrases.length
+            return (
+              <span
+                key={phrase}
+                aria-hidden={!isActive}
+                className={`col-start-1 row-start-1 transition-all duration-500 ease-out motion-reduce:transition-none ${isActive ? 'translate-y-0 opacity-100' : isPrevious ? '-translate-y-6 opacity-0' : 'translate-y-6 opacity-0'}`}
+              >
+                {phrase}
+              </span>
+            )
+          })}</em></h1>
           <p className="mt-9 max-w-[470px] text-lg leading-relaxed text-[#1a1917]/70 sm:text-xl lg:order-4 lg:mt-14 lg:max-w-[820px] lg:text-3xl lg:leading-snug lg:text-[#1a1917]/80">We open doors to quality education, mentorship, and opportunity for young people building a brighter future.</p>
           <div className="mt-10 flex flex-wrap items-center gap-4 lg:order-5 lg:mt-12 lg:justify-center lg:gap-6">
             <Link href="/donate" className="inline-flex items-center gap-4 rounded-full bg-[#d70063] px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d70063] lg:px-12 lg:py-6 lg:text-xl">Support our work <ArrowUpRight size={18} className="lg:size-7" /></Link>
