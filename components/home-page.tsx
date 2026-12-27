@@ -19,7 +19,7 @@ const heroImages = [
   { src: '15.jpeg', alt: 'Students participating in an educational debate event' },
 ]
 
-const headlinePhrases = ['a Quality Education.', 'a Bright Future.', 'Equal Opportunities.', 'Voice.']
+const headlinePhrases = ['Quality Education.', 'a Bright Future.', 'Equal Opportunities.', 'a Voice.']
 
 export function HomePage({ impactStats, latestNews }: { impactStats: ImpactStat[]; latestNews: NewsPost[] }) {
   const impactTargets = impactStats.map((stat) => stat.value)
@@ -110,7 +110,7 @@ export function HomePage({ impactStats, latestNews }: { impactStats: ImpactStat[
               <span
                 key={phrase}
                 aria-hidden={!isActive}
-                className={`col-start-1 row-start-1 transition-all duration-500 ease-out motion-reduce:transition-none ${isActive ? 'translate-y-0 opacity-100' : isPrevious ? '-translate-y-6 opacity-0' : 'translate-y-6 opacity-0'}`}
+                className={`col-start-1 row-start-1 transition-all duration-300 ease-out motion-reduce:transition-none ${isActive ? 'translate-y-0 opacity-100' : isPrevious ? '-translate-y-6 opacity-0' : 'translate-y-6 opacity-0'}`}
               >
                 {phrase}
               </span>
